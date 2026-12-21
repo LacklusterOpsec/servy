@@ -477,17 +477,64 @@
                                       CanUserReorder="False">
                 <DataGridTemplateColumn.HeaderStyle>
                   <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="AutomationProperties.Name" Value="{x:Static resx:Strings.Automation_SelectAllColumnHeader_Name}" />
                     <Setter Property="AutomationProperties.AutomationId" Value="SelectAllColumnHeader" />
                   </Style>
                 </DataGridTemplateColumn.HeaderStyle>
                 <DataGridTemplateColumn.Header>
                   <CheckBox IsThreeState="True"
-                            Margin="3,0,0,0"
+                            Width="16"
+                            Height="16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
                             IsChecked="{Binding DataContext.SelectAll, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                             AutomationProperties.Name="{x:Static resx:Strings.Automation_SelectAllServicesCheckBox_Name}"
                             AutomationProperties.AutomationId="SelectAllServicesCheckBox"
-                            AutomationProperties.HelpText="{x:Static resx:Strings.Automation_SelectAllServicesCheckBox_HelpText}" />
+                            AutomationProperties.HelpText="{x:Static resx:Strings.Automation_SelectAllServicesCheckBox_HelpText}">
+                    <CheckBox.Template>
+                      <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Box"
+                                Width="14"
+                                Height="14"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderBrush="{DynamicResource ControlBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="3">
+                          <Grid>
+                            <Path x:Name="Check"
+                                  Data="M 2,7 L 5,10 L 10,3"
+                                  Stroke="{DynamicResource SelectionHighlightTextBrush}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Visibility="Collapsed" />
+                            <Path x:Name="Minus"
+                                  Data="M 3,7 L 11,7"
+                                  Stroke="{DynamicResource PrimaryTextBrush}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Visibility="Collapsed" />
+                          </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+                          </Trigger>
+                          <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="Minus" Property="Visibility" Value="Visible" />
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </CheckBox.Template>
+                  </CheckBox>
                 </DataGridTemplateColumn.Header>
 
                 <DataGridTemplateColumn.CellTemplate>
